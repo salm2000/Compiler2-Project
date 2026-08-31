@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}تفاصيل المنتج - {{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>📄 تفاصيل المنتج</h2>
+    <div class="header-actions">
+        <a href="{{ url_for('products_list') }}" class="btn btn-secondary">← العودة للقائمة</a>
+        <a href="{{ url_for('edit_product', product_id=product.id) }}" class="btn btn-warning">✏️ تعديل المنتج</a>
+        <a href="{{ url_for('add_product') }}" class="btn btn-primary">➕ إضافة منتج جديد</a>
+        <form method="POST" action="{{ url_for('delete_product', product_id=product.id) }}"
+              style="display:inline;"
+              onsubmit="return confirm('هل أنت متأكد من حذف المنتج \'{{ product.name }}\'؟ لا يمكن التراجع عن هذا الإجراء.')">
+            <button type="submit" class="btn btn-danger">🗑️ حذف المنتج</button>
+        </form>
+    </div>
+</div>
+
+<div class="product-details-container">
+    <div class="product-main-info">
+        <div class="product-image-large">
+            {% if product.image %}
+            <img src="{{ product.image }}" alt="{{ product.name }}" onerror="this.src='https://via.placeholder.com/500x400?text=No+Image'">
+            {% else %}
+            <div class="no-image-large">لا توجد صورة</div>
+            {% endif %}
+        </div>
+
+        <div class="product-info-card">
+            <h1>{{ product.name }}</h1>
+            <div class="product-meta">
+                <div class="meta-item">
+                    <span class="meta-label">💰 السعر:</span>
+                    <span class="meta-value">{{ "%.2f"|format(product.price) }} ريال</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">📅 تاريخ الإضافة:</span>
+                    <span class="meta-value">{{ product.created_at }}</span>
+                </div>
+                {% if product.updated_at %}
+                <div class="meta-item">
+                    <span class="meta-label">🔄 آخر تعديل:</span>
+                    <span class="meta-value">{{ product.updated_at }}</span>
+                </div>
+                {% endif %}
+            </div>
+            <div class="product-details-section">
+                <h3>📝 التفاصيل:</h3>
+                <p>{{ product.details }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="compiler-results">
+        <h2>🔍 نتائج تحليل المترجم</h2>
+
+        {% if product.compiler_output %}
+        <div class="result-section">
+            <h3>✅ مخرجات المترجم (AST)</h3>
+            <div class="code-output">
+                <pre>{{ product.compiler_output }}</pre>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if product.symbol_table_output %}
+        <div class="result-section">
+            <h3>📊 جدول الرموز (Symbol Table)</h3>
+            <div class="code-output">
+                <pre>{{ product.symbol_table_output }}</pre>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if product.compiler_error %}
+        <div class="result-section error-section">
+            <h3>⚠️ أخطاء التحليل</h3>
+            <div class="code-output error-output">
+                <pre>{{ product.compiler_error }}</pre>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if product.semantic_output %}
+        <div class="result-section semantic-section">
+            <h3>🔬 نتائج التحليل الدلالي (Semantic Analysis)</h3>
+            <div class="code-output semantic-output">
+                <pre>{{ product.semantic_output }}</pre>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if not product.compiler_output and not product.compiler_error %}
+        <div class="result-section">
+            <p class="no-results">لم يتم تحليل المنتج بعد</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="product-code">
+        <h2>📄 كود Product المولد</h2>
+        <div class="code-output">
+            <pre>product {
+  name = "{{ product.name }}"
+  price = {{ product.price }}
+  image = "{{ product.image }}"
+  details = "{{ product.details }}"
+}</pre>
+        </div>
+    </div>
+</div>
+{% endblock %}

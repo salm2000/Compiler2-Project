@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}تعديل المنتج - {{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>✏️ تعديل المنتج</h2>
+    <div class="header-actions">
+        <a href="{{ url_for('product_details', product_id=product.id) }}" class="btn btn-secondary">← العودة للتفاصيل</a>
+        <a href="{{ url_for('products_list') }}" class="btn btn-secondary">🏠 القائمة الرئيسية</a>
+    </div>
+</div>
+
+<div class="form-container">
+    <form method="POST" action="{{ url_for('edit_product', product_id=product.id) }}" class="product-form">
+
+        <div class="form-group">
+            <label for="name">اسم المنتج *</label>
+            <input type="text" id="name" name="name" required
+                   value="{% if form_data %}{{ form_data.name }}{% else %}{{ product.name }}{% endif %}"
+                   placeholder="مثال: لابتوب جيمنج">
+        </div>
+
+        <div class="form-group">
+            <label for="price">سعر المنتج *</label>
+            <input type="number" id="price" name="price" step="0.01" min="0" required
+                   value="{% if form_data %}{{ form_data.price }}{% else %}{{ product.price }}{% endif %}"
+                   placeholder="مثال: 1200.00">
+        </div>
+
+        <div class="form-group">
+            <label for="image">رابط الصورة *</label>
+            <input type="url" id="image" name="image" required
+                   value="{% if form_data %}{{ form_data.image }}{% else %}{{ product.image }}{% endif %}"
+                   placeholder="مثال: https://example.com/image.jpg">
+            <small>يمكنك استخدام رابط صورة من الإنترنت</small>
+        </div>
+
+        <div class="form-group">
+            <label for="details">تفاصيل المنتج *</label>
+            <textarea id="details" name="details" rows="5" required
+                      placeholder="وصف تفصيلي للمنتج...">{% if form_data %}{{ form_data.details }}{% else %}{{ product.details }}{% endif %}</textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-warning">💾 حفظ التعديلات وإعادة التحليل</button>
+            <a href="{{ url_for('product_details', product_id=product.id) }}" class="btn btn-secondary">إلغاء</a>
+        </div>
+    </form>
+
+    <div class="info-box">
+        <h4>ℹ️ معلومات</h4>
+        <p>عند حفظ التعديلات، سيتم:</p>
+        <ul>
+            <li>التحقق من صحة جميع الحقول</li>
+            <li>إعادة تشغيل المترجم على البيانات الجديدة</li>
+            <li>تحديث شجرة AST ونتائج التحليل</li>
+            <li>الحفاظ على رقم المنتج وتاريخ الإنشاء الأصلي</li>
+        </ul>
+        <p style="margin-top:0.75rem; color:#555;">
+            <strong>📅 تاريخ الإنشاء:</strong> {{ product.created_at }}
+            {% if product.updated_at %}
+            &nbsp;|&nbsp; <strong>🔄 آخر تعديل:</strong> {{ product.updated_at }}
+            {% endif %}
+        </p>
+    </div>
+</div>
+{% endblock %}

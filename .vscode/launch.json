@@ -1,0 +1,76 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run Main - Product",
+            "request": "launch",
+            "mainClass": "Main",
+            "projectName": "Compiler",
+            "args": ["product"],
+            "classPaths": [
+                "C:/antlr/lib/antlr-4.13.2-complete.jar",
+                "out",
+                "gen",
+                "src"
+            ]
+        },
+        {
+            "type": "java",
+            "name": "Run Main - Python",
+            "request": "launch",
+            "mainClass": "Main",
+            "projectName": "Compiler",
+            "args": ["python"],
+            "classPaths": [
+                "C:/antlr/lib/antlr-4.13.2-complete.jar",
+                "out",
+                "gen",
+                "src"
+            ]
+        },
+        {
+            "type": "java",
+            "name": "Run Main - Jinja2",
+            "request": "launch",
+            "mainClass": "Main",
+            "projectName": "Compiler",
+            "args": ["jinja2"],
+            "classPaths": [
+                "C:/antlr/lib/antlr-4.13.2-complete.jar",
+                "out",
+                "gen",
+                "src"
+            ]
+        },
+        {
+            "type": "java",
+            "name": "Run Main - HTML",
+            "request": "launch",
+            "mainClass": "Main",
+            "projectName": "Compiler",
+            "args": ["html"],
+            "classPaths": [
+                "C:/antlr/lib/antlr-4.13.2-complete.jar",
+                "out",
+                "gen",
+                "src"
+            ]
+        },
+        {
+            "type": "java",
+            "name": "Run Main - CSS",
+            "request": "launch",
+            "mainClass": "Main",
+            "projectName": "Compiler",
+            "args": ["css"],
+            "classPaths": [
+                "C:/antlr/lib/antlr-4.13.2-complete.jar",
+                "out",
+                "gen",
+                "src"
+            ]
+        }
+    ]
+}
+

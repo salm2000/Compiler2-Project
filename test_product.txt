@@ -1,0 +1,13 @@
+product {
+    name = "Laptop"
+    price = 1200
+    image = "laptop.png"
+    details = "High performance gaming laptop"
+}
+
+product {
+    name = "Smartphone"
+    price = 800
+    image = "phone.png"
+    details = "Android smartphone with AMOLED display"
+}

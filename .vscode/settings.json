@@ -1,0 +1,20 @@
+{
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.project.sourcePaths": [
+        "src",
+        "gen"
+    ],
+    "java.project.outputPath": "out",
+    "java.project.referencedLibraries": [
+        "C:/antlr/lib/antlr-4.13.2-complete.jar"
+    ],
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.configuration.runtimes": [],
+    "files.exclude": {
+        "**/.classpath": true,
+        "**/.project": true,
+        "**/.settings": true,
+        "**/.factorypath": true
+    }
+}
+

@@ -1,0 +1,18 @@
+/* ملف CSS بسيط للاختبار */
+
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+.header {
+    font-size: 24px;
+    color: rgb(255, 0, 0);
+}
+
+#main {
+    width: 100%;
+    height: calc(100vh - 50px);
+}
+
