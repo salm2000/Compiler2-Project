@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}قائمة المنتجات - اختبار المترجم{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>📦 قائمة المنتجات</h2>
+    <a href="{{ url_for('add_product') }}" class="btn btn-primary">➕ إضافة منتج جديد</a>
+</div>
+
+{% if products %}
+<div class="products-grid">
+    {% for product in products %}
+    <div class="product-card">
+        <div class="product-image">
+            {% if product.image %}
+            <img src="{{ product.image }}" alt="{{ product.name }}" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+            {% else %}
+            <div class="no-image">لا توجد صورة</div>
+            {% endif %}
+        </div>
+        <div class="product-info">
+            <h3>{{ product.name }}</h3>
+            <p class="product-price">💰 السعر: {{ "%.2f"|format(product.price) }} ريال</p>
+            <p class="product-details-preview">{{ product.details[:100] }}{% if product.details|length > 100 %}...{% endif %}</p>
+            <div class="product-actions">
+                <a href="{{ url_for('product_details', product_id=product.id) }}" class="btn btn-info">📄 عرض التفاصيل</a>
+                <a href="{{ url_for('edit_product', product_id=product.id) }}" class="btn btn-warning">✏️ تعديل</a>
+                <form method="POST" action="{{ url_for('delete_product', product_id=product.id) }}"
+                      style="display:inline;"
+                      onsubmit="return confirm('هل أنت متأكد من حذف المنتج \'{{ product.name }}\'؟ لا يمكن التراجع عن هذا الإجراء.')">
+                    <button type="submit" class="btn btn-danger">🗑️ حذف</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">📭</div>
+    <h3>لا توجد منتجات</h3>
+    <p>ابدأ بإضافة منتج جديد لاختبار المترجم</p>
+    <a href="{{ url_for('add_product') }}" class="btn btn-primary">➕ إضافة منتج جديد</a>
+</div>
+{% endif %}
+
+<div class="stats">
+    <div class="stat-card">
+        <div class="stat-value">{{ products|length }}</div>
+        <div class="stat-label">إجمالي المنتجات</div>
+    </div>
+</div>
+{% endblock %}

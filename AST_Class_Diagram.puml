@@ -1,0 +1,242 @@
+@startuml AST_Class_Diagram
+!theme plain
+skinparam classAttributeIconSize 0
+
+' ========== الفئة الأساسية ==========
+abstract class ASTNode {
+    # String nodeName
+    # int lineNumber
+    --
+    + String getNodeName()
+    + int getLineNumber()
+    + void printNodeInfo(String indent)
+    + void printTree()
+    + {abstract} void print(String indent)
+    # void printChildren(...)
+    # void printValue(...)
+}
+
+' ========== HTML Nodes ==========
+package "HTML Nodes" {
+    class HTMLDocumentNode extends ASTNode {
+        - List<ASTNode> nodes
+        + void addNode(ASTNode node)
+        + List<ASTNode> getNodes()
+    }
+    
+    class HTMLElementNode extends ASTNode {
+        - String tagName
+        - List<HTMLAttributeNode> attributes
+        - List<ASTNode> children
+        - boolean isSelfClosing
+        + void addAttribute(HTMLAttributeNode)
+        + void addChild(ASTNode)
+        + String getTagName()
+    }
+    
+    class HTMLAttributeNode extends ASTNode {
+        - String name
+        - String value
+        + String getName()
+        + String getValue()
+    }
+    
+    class HTMLTextNode extends ASTNode {
+        - String text
+        + String getText()
+    }
+    
+    class HTMLCommentNode extends ASTNode {
+        - String comment
+        + String getComment()
+    }
+    
+    class HTMLScriptNode extends ASTNode {
+        - String script
+    }
+    
+    class HTMLStyleNode extends ASTNode {
+        - String style
+    }
+}
+
+' ========== CSS Nodes ==========
+package "CSS Nodes" {
+    class CSSStylesheetNode extends ASTNode {
+        - List<CSSRuleNode> rules
+        + void addRule(CSSRuleNode)
+        + List<CSSRuleNode> getRules()
+    }
+    
+    class CSSRuleNode extends ASTNode {
+        - List<CSSSelectorNode> selectors
+        - List<CSSDeclarationNode> declarations
+        + void addSelector(CSSSelectorNode)
+        + void addDeclaration(CSSDeclarationNode)
+    }
+    
+    class CSSSelectorNode extends ASTNode {
+        - String selector
+        + String getSelector()
+    }
+    
+    class CSSDeclarationNode extends ASTNode {
+        - String property
+        - String value
+        + String getProperty()
+        + String getValue()
+    }
+    
+    class CSSMediaQueryNode extends ASTNode {
+        - String mediaQuery
+        - List<CSSRuleNode> rules
+    }
+}
+
+' ========== Python Nodes ==========
+package "Python Nodes" {
+    class PythonProgramNode extends ASTNode {
+        - List<ASTNode> statements
+        + void addStatement(ASTNode)
+        + List<ASTNode> getStatements()
+    }
+    
+    class PythonFunctionNode extends ASTNode {
+        - String functionName
+        - List<String> parameters
+        - List<ASTNode> body
+        + void addParameter(String)
+        + void addStatement(ASTNode)
+    }
+    
+    class PythonIfNode extends ASTNode {
+        - ASTNode condition
+        - List<ASTNode> trueBranch
+        - List<ASTNode> falseBranch
+    }
+    
+    class PythonForNode extends ASTNode {
+        - String variable
+        - ASTNode iterable
+        - List<ASTNode> body
+    }
+    
+    class PythonAssignmentNode extends ASTNode {
+        - String variableName
+        - ASTNode value
+    }
+    
+    class PythonExpressionNode extends ASTNode {
+        - String expression
+    }
+    
+    class PythonReturnNode extends ASTNode {
+        - ASTNode value
+    }
+}
+
+' ========== Jinja2 Nodes ==========
+package "Jinja2 Nodes" {
+    class Jinja2TemplateNode extends ASTNode {
+        - List<ASTNode> nodes
+        + void addNode(ASTNode)
+    }
+    
+    class Jinja2IfBlockNode extends ASTNode {
+        - ASTNode condition
+        - List<ASTNode> trueBranch
+        - List<ASTNode> falseBranch
+    }
+    
+    class Jinja2ForBlockNode extends ASTNode {
+        - String variable
+        - ASTNode iterable
+        - List<ASTNode> body
+    }
+    
+    class Jinja2VariableNode extends ASTNode {
+        - String variableName
+    }
+    
+    class Jinja2ExpressionNode extends ASTNode {
+        - String expression
+    }
+    
+    class Jinja2TextNode extends ASTNode {
+        - String text
+    }
+    
+    class Jinja2ElifBlockNode extends ASTNode {
+        - ASTNode condition
+        - List<ASTNode> body
+    }
+}
+
+' ========== Product Nodes ==========
+package "Product Nodes" {
+    class ProgramNode extends ASTNode {
+        - List<ProductNode> products
+        + void addProduct(ProductNode)
+        + List<ProductNode> getProducts()
+    }
+    
+    class ProductNode extends ASTNode {
+        - List<FieldNode> fields
+        + void addField(FieldNode)
+        + List<FieldNode> getFields()
+    }
+    
+    class FieldNode extends ASTNode {
+        - String value
+        + String getValue()
+    }
+}
+
+' ========== Inheritance Relationships ==========
+ASTNode <|-- HTMLDocumentNode
+ASTNode <|-- HTMLElementNode
+ASTNode <|-- HTMLAttributeNode
+ASTNode <|-- HTMLTextNode
+ASTNode <|-- HTMLCommentNode
+ASTNode <|-- HTMLScriptNode
+ASTNode <|-- HTMLStyleNode
+
+ASTNode <|-- CSSStylesheetNode
+ASTNode <|-- CSSRuleNode
+ASTNode <|-- CSSSelectorNode
+ASTNode <|-- CSSDeclarationNode
+ASTNode <|-- CSSMediaQueryNode
+
+ASTNode <|-- PythonProgramNode
+ASTNode <|-- PythonFunctionNode
+ASTNode <|-- PythonIfNode
+ASTNode <|-- PythonForNode
+ASTNode <|-- PythonAssignmentNode
+ASTNode <|-- PythonExpressionNode
+ASTNode <|-- PythonReturnNode
+
+ASTNode <|-- Jinja2TemplateNode
+ASTNode <|-- Jinja2IfBlockNode
+ASTNode <|-- Jinja2ForBlockNode
+ASTNode <|-- Jinja2VariableNode
+ASTNode <|-- Jinja2ExpressionNode
+ASTNode <|-- Jinja2TextNode
+ASTNode <|-- Jinja2ElifBlockNode
+
+ASTNode <|-- ProgramNode
+ASTNode <|-- ProductNode
+ASTNode <|-- FieldNode
+
+' ========== Composition Relationships ==========
+HTMLDocumentNode *-- ASTNode : "contains 0..*"
+HTMLElementNode *-- HTMLAttributeNode : "has 0..*"
+HTMLElementNode *-- ASTNode : "contains 0..*"
+CSSStylesheetNode *-- CSSRuleNode : "contains 0..*"
+CSSRuleNode *-- CSSSelectorNode : "has 1..*"
+CSSRuleNode *-- CSSDeclarationNode : "has 1..*"
+PythonProgramNode *-- ASTNode : "contains 0..*"
+ProductNode *-- FieldNode : "has 1..*"
+ProgramNode *-- ProductNode : "contains 0..*"
+
+@enduml
+

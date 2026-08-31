@@ -1,0 +1,14 @@
+Hello {{ name }}!
+{% if age > 18 %}
+    You are an adult.
+{% else %}
+    You are a minor.
+{% endif %}
+
+{% for item in items %}
+    {{ item }}
+{% endfor %}
+
+<h1>{{ title }}</h1>
+<p>{{ description | upper }}</p>
+
